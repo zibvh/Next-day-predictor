@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Next Day Predictor</h1>
+    <div id="fashi" class="fashi">
+        <select name="listofdays" id="dates">
+    <option id="monday" value="Monday">Monday</option>
+    <option id="tuesday" value="Tuesday">Tuesday</option>
+    <option id="wednesday" value="Wednesday">Wednesday</option>
+    <option id="thursday" value="Thursday">Thursday</option>
+    <option id="friday" value="Friday">Friday</option>
+    <option id="saturday" value="Saturday">Saturday</option>
+    <option id="sunday" value="Sunday">Sunday</option>
+</select>
+        <button id="predict">Predict</button>
+    </div>
+    <div class="loading" id="loading">
+        <h3 id="dateselected"> </h3>
+
+        <div class="loaded"></div>
+
+        <p id="load"></p>
+    </div>
+
+    <div class="result" id="result">
+        <h2>The next day is...</h2>
+
+        <h1 id="nextday"></h1>
+        <p class="gay">Dont forget you're GAY!!</p>
+        <button id="again" class="again">Predict Again</button>
+    </div>
+
+    <script>
+        const dateselected = document.getElementById("dateselected")
+        let predict = document.getElementById("predict")
+        let fashi = document.getElementById("fashi")
+        let load = document.getElementById('load')
+        let result = document.getElementById('result')
+        let date = document.getElementById('dates')
+        let loading = document.getElementById('loading')
+
+        let texts = ['Analysing calendars..', 'Checking for events..', 'Downloading tomorrows Gossip..', 'Calculating Quantum particles..', 'Forecasting Your destiny...', '403 Forbidden..', 'Stabilizing Timeline..', 'Reticulating splines..', 'Dividing by zero..', 'Generating witty dialog..', 'Swapping time and space..', 'Adjusting flux capacitor..', 'Hacking NASA to Locate alternate universe..', 'Charging flux capacitor..', 'Calibrating dilithium crystals..', "If youre seeing this, you're GAY!"]
+        let index = 0;
+        const delay = 17000
+
+        predict.addEventListener('click', () => {
+            fashi.style.display = 'none'
+            loading.style.display = 'flex'
+
+            let selectedIndex = date.selectedIndex
+            let selectedText = date.options[selectedIndex].text
+            dateselected.textContent = `Date Selected: ${selectedText}`
+
+            let nextIndex = (selectedIndex + 1) % date.options.length
+            let nextDay = date.options[nextIndex].text
+            document.getElementById('nextday').textContent = nextDay
+
+            index = 0;
+            let interval = setInterval(() => {
+                load.textContent = texts[index];
+                index = (index + 1) % texts.length;
+            }, 1000);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                loading.style.display = 'none'
+                result.style.display = 'flex'
+            }, delay);
+        })
+        let again = document.getElementById('again')
+        again.addEventListener('click', () =>{
+            fashi.style.display = 'flex'
+            result.style.display = 'none'
+        })
+    </script>
+</body>
+</html>
